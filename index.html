@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zkaydhl.github.io/">
 <meta name="theme-color" content="#e9d8f5">
-<meta name="version" content="0.0.1">
+<meta name="version" content="0.0.2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6 5c2 0 3.2 1.3 4 2.5C10.8 6.3 12 5 14 5c3.5 0 5.5 4 3.5 7.5C19 16.5 12 21 12 21z' fill='%23ff9ecf'/%3E%3C/svg%3E">
 <title>清禾后花园</title>
 <style>
@@ -34,10 +34,9 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .mega::before{content:'';position:absolute;top:-60%;left:-30%;width:80%;height:180%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(8deg);animation:megaShine 9s ease-in-out infinite;pointer-events:none;}
 @keyframes megaShine{0%,100%{left:-40%}50%{left:120%}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
-.card{grid-column:span 1;position:relative;border-radius:22px;padding:18px 16px;min-height:78px;display:flex;align-items:center;gap:14px;cursor:pointer;overflow:hidden;background:rgba(255,255,255,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 26px -14px rgba(180,120,220,.55),inset 0 1px 0 rgba(255,255,255,.8);animation:floatCard 6s ease-in-out infinite,cardBreathe 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1.2),box-shadow .4s;will-change:transform;-webkit-touch-callout:none;user-select:none;touch-action:manipulation;}
-.card:nth-child(even){animation-delay:-2s,-1.5s;}
-.card:nth-child(3n){animation-delay:-3.5s,-2.8s;}
-@keyframes floatCard{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.card{grid-column:span 1;position:relative;border-radius:22px;padding:18px 16px;min-height:78px;display:flex;align-items:center;gap:14px;cursor:pointer;overflow:hidden;background:rgba(255,255,255,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 26px -14px rgba(180,120,220,.55),inset 0 1px 0 rgba(255,255,255,.8);animation:cardBreathe 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1.2),box-shadow .4s;will-change:transform;-webkit-touch-callout:none;user-select:none;touch-action:manipulation;}
+.card:nth-child(even){animation-delay:-1.5s;}
+.card:nth-child(3n){animation-delay:-2.8s;}
 @keyframes cardBreathe{0%,100%{box-shadow:0 10px 26px -14px rgba(180,120,220,.5),inset 0 1px 0 rgba(255,255,255,.8)}50%{box-shadow:0 14px 34px -12px rgba(255,158,207,.65),inset 0 1px 0 rgba(255,255,255,.9),0 0 18px rgba(197,139,255,.35)}}
 .card:hover{transform:translateY(-8px) scale(1.03);}
 .card:focus-visible{outline:2px solid rgba(160,105,220,.8);outline-offset:3px;transform:translateY(-4px);}
@@ -216,7 +215,7 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .box textarea{min-height:90px;resize:vertical;}
 .box .row{justify-content:flex-end;}
 .tiny{font-size:11px;color:#b09ac0;text-align:center;margin-top:6px;line-height:1.5;}
-.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(90,60,120,.9);color:#fff;padding:10px 22px;border-radius:20px;z-index:200;opacity:0;transition:.35s;font-size:14px;}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(90,60,120,.9);color:#fff;padding:10px 22px;border-radius:20px;z-index:200;opacity:0;transition:.35s;font-size:14px;pointer-events:none;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 .adminbar{position:fixed;top:14px;right:14px;z-index:50;display:none;align-items:center;gap:8px;background:rgba(197,139,255,.85);color:#fff;padding:7px 14px;border-radius:20px;font-size:13px;box-shadow:0 6px 18px -6px rgba(197,139,255,.7);}
 .adminbar.on{display:flex;}
@@ -444,7 +443,7 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
     </div>
   </div>
 
-  <footer class="footer">© 2018 - <span id="fyear"></span> 版权所有 · <b>清禾</b><span class="ver" id="appVersion">v0.0.1</span>
+  <footer class="footer">© 2018 - <span id="fyear"></span> 版权所有 · <b>清禾</b><span class="ver" id="appVersion">v0.0.2</span>
     <div class="footbtns">
       <button class="btn sm g" onclick="sharePage()">📤 分享本页</button>
       <button class="btn sm g" onclick="openQR()">🔳 二维码</button>
@@ -494,7 +493,7 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
 
 <script>
 /* ====== 配置 ====== */
-const APP_VERSION="0.0.1";
+const APP_VERSION="0.0.2";
 const WORKER_URL=window.__WORKER_URL__||"https://rapid-mud-b3f5.zkaydhl.workers.dev";
 document.getElementById('fyear')&&(document.getElementById('fyear').textContent=new Date().getFullYear());
 document.getElementById('appVersion')&&(document.getElementById('appVersion').textContent='v'+APP_VERSION);
@@ -578,48 +577,116 @@ text:`<svg class="ico" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="
 const DEFAULTS={c1:"+1 5134528504",c2:"S_ohye",c3:"Sohye.01",c4:"XSohye.01",c5:"S_ohye",c6:"GS_ohye",c7:"X_Sohye",c8:"LSD_Awaits",c9:"XSohye",c10:"GSohye",c11:"https://qm.qq.com/q/sN4qlwcFaK",c12:"https://qm.qq.com/q/KRDTjjZCuW",c13:"https://qm.qq.com/q/6M3QXQtas8",c14:"https://qm.qq.com/q/kG9SsHCI80",c15:"zkaydhl@gmail.com",c16:"baoxbing@gmail.com",c17:"https://link.oness.xyz/link/U3RpRccH6QoAuIbw?clash=4",c18:"https://liangxin.xyz/api/v1/liangxin?OwO=bfd1cb6c35304d706f3be5eddb9ec76f",c19:"0x495901Af948c7bd7401Cf020b2F034385E807249",c20:"TMGukNPsiYUCMrdzUgrbHTnqBDfgw1hqr9",c21:"https://LvSickN8.github.io"};
 let DATA=Object.assign({},DEFAULTS);let TEXTCARD="";
 const cardMeta=[
- {id:'c1',ico:'gv',h:'Google Voice',full:true,act:d=>location.href='tel:'+d.replace(/\s/g,'')},
- {id:'c2',ico:'tg',h:'Telegram',full:true,hide:true,act:d=>window.open('https://t.me/'+d,'_blank','noopener,noreferrer')},
- {id:'c3',ico:'sig',h:'Signal',hide:true,act:d=>window.open('https://signal.me/#p/'+d,'_blank','noopener,noreferrer')},
- {id:'c4',ico:'sig',h:'Signal',hide:true,act:d=>window.open('https://signal.me/#p/'+d,'_blank','noopener,noreferrer')},
- {id:'c5',ico:'wc',h:'WeChat',hide:true,act:d=>{copy(d);openWeChat();}},
- {id:'c6',ico:'wc',h:'WeChat',hide:true,act:d=>{copy(d);openWeChat();}},
- {id:'c7',ico:'wc',h:'WeChat',hide:true,act:d=>{copy(d);openWeChat();}},
- {id:'c8',ico:'wc',h:'WeChat',hide:true,act:d=>{copy(d);openWeChat();}},
- {id:'c9',ico:'wc',h:'WeChat',hide:true,act:d=>{copy(d);openWeChat();}},
- {id:'c10',ico:'wc',h:'WeChat',hide:true,act:d=>{copy(d);openWeChat();}},
- {id:'c11',ico:'qq',h:'QQ',hide:true,act:d=>window.open(d,'_blank','noopener,noreferrer')},
- {id:'c12',ico:'qq',h:'QQ',hide:true,act:d=>window.open(d,'_blank','noopener,noreferrer')},
- {id:'c13',ico:'qq',h:'QQ',hide:true,act:d=>window.open(d,'_blank','noopener,noreferrer')},
- {id:'c14',ico:'qq',h:'QQ',hide:true,act:d=>window.open(d,'_blank','noopener,noreferrer')},
- {id:'c15',ico:'gm',h:'Email',act:d=>location.href='mailto:'+d},
- {id:'c16',ico:'gm',h:'Email',act:d=>location.href='mailto:'+d},
- {id:'c17',ico:'rocket',h:'清禾',hide:true,act:d=>copy(d)},
- {id:'c18',ico:'rocket',h:'清禾',hide:true,act:d=>copy(d)},
- {id:'c19',ico:'eth',h:'ETH',act:d=>copy(d)},
- {id:'c20',ico:'trx',h:'TRX',act:d=>copy(d)},
- {id:'c21',ico:'fg',h:'浮光•Personal Space',full:true,hide:true,act:d=>window.open(d,'_blank','noopener,noreferrer')},
+ {id:'c1',ico:'gv',h:'Google Voice',full:true,act:d=>dialNumber(d)},
+ {id:'c2',ico:'tg',h:'Telegram',full:true,hide:true,act:d=>openExternal('https://t.me/'+encodeURIComponent(String(d).replace(/^@/,'')),'Telegram')},
+ {id:'c3',ico:'sig',h:'Signal',hide:true,act:d=>openSignal(d)},
+ {id:'c4',ico:'sig',h:'Signal',hide:true,act:d=>openSignal(d)},
+ {id:'c5',ico:'wc',h:'WeChat',hide:true,act:d=>copyWeChat(d)},
+ {id:'c6',ico:'wc',h:'WeChat',hide:true,act:d=>copyWeChat(d)},
+ {id:'c7',ico:'wc',h:'WeChat',hide:true,act:d=>copyWeChat(d)},
+ {id:'c8',ico:'wc',h:'WeChat',hide:true,act:d=>copyWeChat(d)},
+ {id:'c9',ico:'wc',h:'WeChat',hide:true,act:d=>copyWeChat(d)},
+ {id:'c10',ico:'wc',h:'WeChat',hide:true,act:d=>copyWeChat(d)},
+ {id:'c11',ico:'qq',h:'QQ',hide:true,act:d=>openQQ(d)},
+ {id:'c12',ico:'qq',h:'QQ',hide:true,act:d=>openQQ(d)},
+ {id:'c13',ico:'qq',h:'QQ',hide:true,act:d=>openQQ(d)},
+ {id:'c14',ico:'qq',h:'QQ',hide:true,act:d=>openQQ(d)},
+ {id:'c15',ico:'gm',h:'Email',act:d=>openMail(d)},
+ {id:'c16',ico:'gm',h:'Email',act:d=>openMail(d)},
+ {id:'c17',ico:'rocket',h:'清禾',hide:true,act:d=>copy(d,'清禾链接已复制')},
+ {id:'c18',ico:'rocket',h:'清禾',hide:true,act:d=>copy(d,'清禾链接已复制')},
+ {id:'c19',ico:'eth',h:'ETH',act:d=>copy(d,'ETH 地址已复制')},
+ {id:'c20',ico:'trx',h:'TRX',act:d=>copy(d,'TRX 地址已复制')},
+ {id:'c21',ico:'fg',h:'浮光•Personal Space',full:true,hide:true,act:d=>openExternal(d,'浮光')},
 ];
 const GROUPS=[
  {key:'sig',ids:['c3','c4'],ico:'sig',title:'Signal',itemLabel:'Signal',unit:'个 Signal 账号',go:'打开',actionHint:'点击打开'},
  {key:'wc',ids:['c5','c6','c7','c8','c9','c10'],ico:'wc',title:'WeChat',itemLabel:'微信',unit:'个微信账号',go:'打开',actionHint:'点击复制并打开'},
- {key:'qq',ids:['c11','c12','c13','c14'],ico:'qq',title:'QQ',itemLabel:'QQ',unit:'个 QQ 账号',go:'打开',actionHint:'点击打开'},
+ {key:'qq',ids:['c11','c12','c13','c14'],ico:'qq',title:'QQ群',itemLabel:'QQ群',unit:'个 QQ 群',go:'打开',actionHint:'点击打开 QQ 群'},
  {key:'qh',ids:['c17','c18'],ico:'rocket',title:'清禾',itemLabel:'清禾链接',unit:'个链接',go:'复制',actionHint:'点击复制'}
 ];
 const CONTACT_ORDER=['c1','c2','GROUP:sig','GROUP:wc','GROUP:qq','GROUP:qh','c15','c16','c19','c20','c21'];
 function openWeChat(){location.href='weixin://';}
-function fallbackCopy(t){
+function fallbackCopy(t,okMsg){
   try{
     const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
     ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);
     ta.select();const ok=document.execCommand('copy');ta.remove();
-    toast(ok?'已复制':'复制失败，请手动复制');
+    toast(ok?(okMsg||'已复制'):'复制失败，请手动复制');
   }catch(e){toast('复制失败，请手动复制');}
 }
-function copy(t){
+function copy(t,okMsg){
+  const msg=okMsg||'已复制';
   if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
-    navigator.clipboard.writeText(t).then(()=>toast('已复制'),()=>fallbackCopy(t));
-  }else fallbackCopy(t);
+    navigator.clipboard.writeText(t).then(()=>toast(msg),()=>fallbackCopy(t,msg));
+  }else fallbackCopy(t,msg);
+}
+function openExternal(url,label){
+  try{if(label)toast('正在打开 '+label+'…');window.open(url,'_blank','noopener,noreferrer');}
+  catch(e){location.href=url;}
+}
+function dialNumber(v){
+  const s=String(v||'').trim();if(!s)return;
+  copy(s,'号码已复制：'+s);toast('正在打开拨号…');
+  location.href='tel:'+s.replace(/\s/g,'');
+}
+function openMail(v){
+  const s=String(v||'').trim();if(!s)return;
+  copy(s,'邮箱已复制：'+s);toast('正在打开邮件应用…');
+  location.href='mailto:'+s;
+}
+function copyWeChat(v){
+  const s=String(v||'').trim();if(!s)return;
+  copy(s,'已复制微信号：'+s+'，正在打开微信…');toast('正在打开微信…');
+  openWeChat();
+}
+function signalLink(v){
+  const s=String(v||'').trim();
+  const phone=s.replace(/[\s()\-]/g,'');
+  if(/^\+?\d{5,18}$/.test(phone))return 'https://signal.me/#p/'+encodeURIComponent(phone);
+  return 'https://signal.me/#eu/'+encodeURIComponent(s.replace(/^@/,''));
+}
+function openSignal(v){
+  const s=String(v||'').trim();if(!s)return;
+  openExternal(signalLink(s),'Signal');
+}
+const QQ_LINKS={
+  'https://qm.qq.com/q/sN4qlwcFaK':{uin:'1264839217',type:'group'},
+  'https://qm.qq.com/q/KRDTjjZCuW':{uin:'2077404346',type:'group'},
+  'https://qm.qq.com/q/6M3QXQtas8':{uin:'3125868493',type:'group'},
+  'https://qm.qq.com/q/kG9SsHCI80':{uin:'962194783',type:'group'}
+};
+function qqInfo(v){
+  const s=String(v||'').trim();if(!s)return null;
+  if(QQ_LINKS[s])return QQ_LINKS[s];
+  if(/^[1-9]\d{4,11}$/.test(s))return {uin:s,type:'group'};
+  try{
+    const u=new URL(s,location.href),uin=u.searchParams.get('uin');
+    if(uin&&/^[1-9]\d{4,11}$/.test(uin))return {uin,type:(u.searchParams.get('card_type')||'group')};
+  }catch(e){}
+  return null;
+}
+function qqScheme(info){
+  const cardType=info&&info.type==='person'?'person':'group';
+  return 'mqqapi://card/show_pslcard?src_type=internal&version=1&uin='+encodeURIComponent(info.uin)+'&card_type='+cardType+'&source=qrcode';
+}
+function openQQ(v){
+  const s=String(v||'').trim();if(!s)return;
+  const info=qqInfo(s);
+  if(!info){
+    if(/^https?:\/\//i.test(s)){toast('正在打开 QQ 链接…');location.href=s;}
+    else copy(s,'QQ 号已复制：'+s);
+    return;
+  }
+  toast('正在打开 QQ…');
+  const scheme=qqScheme(info);
+  let timer=null;
+  const cancel=()=>{if(timer){clearTimeout(timer);timer=null;}document.removeEventListener('visibilitychange',onVis);window.removeEventListener('pagehide',cancel);};
+  const onVis=()=>{if(document.hidden)cancel();};
+  document.addEventListener('visibilitychange',onVis);
+  window.addEventListener('pagehide',cancel,{once:true});
+  timer=setTimeout(()=>{cancel();if(!document.hidden&&/^https?:\/\//i.test(s))location.href=s;},1600);
+  location.href=scheme;
 }
 
 /* ====== 渲染 ====== */
@@ -699,28 +766,50 @@ function useGroupItem(id){
 let curEdit=null;
 function bindCard(div,m,click){
   div.tabIndex=0;div.setAttribute('role','button');div.setAttribute('aria-label',m.aria||m.h);
-  div.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click();}});
-  let timer,moved=false,longPressed=false,sx=0,sy=0;
+  let timer=null,suppressClick=false,suppressTimer=null,pressStart=null;
   const pos=e=>(e.touches&&e.touches[0])||e;
-  const cancel=()=>clearTimeout(timer);
-  const start=e=>{longPressed=false;moved=false;const p=pos(e);sx=p.clientX;sy=p.clientY;if(ADMIN)timer=setTimeout(()=>{longPressed=true;if(typeof m.onLongPress==='function')m.onLongPress();else openEdit(m);},650);};
-  const move=e=>{const p=pos(e);if(Math.hypot(p.clientX-sx,p.clientY-sy)>8){moved=true;cancel();}};
-  const end=()=>{cancel();if(!longPressed&&!moved)click();};
+  const cancel=()=>{if(timer){clearTimeout(timer);timer=null;}};
+  const start=e=>{
+    if(e.type==='mousedown'&&e.button!==0)return;
+    if(e.type==='pointerdown'&&e.pointerType==='mouse'&&e.button!==0)return;
+    pressStart=pos(e);
+    ripple(e,div);
+    cancel();
+    if(ADMIN){
+      timer=setTimeout(()=>{
+        timer=null;suppressClick=true;
+        clearTimeout(suppressTimer);suppressTimer=setTimeout(()=>{suppressClick=false;},1000);
+        if(typeof m.onLongPress==='function')m.onLongPress();else openEdit(m);
+      },650);
+    }
+  };
+  const move=e=>{
+    if(!timer||!pressStart)return;
+    const p=pos(e);
+    if(Math.hypot(p.clientX-pressStart.x,p.clientY-pressStart.y)>8)cancel();
+  };
+  const end=()=>{cancel();pressStart=null;};
   if(window.PointerEvent){
-    div.addEventListener('pointerdown',e=>{start(e);ripple(e,div);});
+    div.addEventListener('pointerdown',start);
     div.addEventListener('pointermove',move);
     div.addEventListener('pointerup',end);
-    div.addEventListener('pointercancel',cancel);
-    div.addEventListener('pointerleave',cancel);
+    div.addEventListener('pointercancel',end);
+    div.addEventListener('pointerleave',end);
   }else{
-    div.addEventListener('mousedown',e=>{start(e);ripple(e,div);});
+    div.addEventListener('mousedown',start);
+    div.addEventListener('mousemove',move);
     div.addEventListener('mouseup',end);
-    div.addEventListener('mouseleave',cancel);
-    div.addEventListener('touchstart',e=>{start(e);ripple(e,div);},{passive:true});
-    div.addEventListener('touchmove',move);
-    div.addEventListener('touchend',e=>{e.preventDefault();end();});
-    div.addEventListener('touchcancel',cancel);
+    div.addEventListener('mouseleave',end);
+    div.addEventListener('touchstart',start,{passive:true});
+    div.addEventListener('touchmove',move,{passive:true});
+    div.addEventListener('touchend',end);
+    div.addEventListener('touchcancel',end);
   }
+  div.addEventListener('click',e=>{
+    if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return;}
+    click(e);
+  });
+  div.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click(e);}});
 }
 function openEdit(m){curEdit=m;document.getElementById('editVal').value=DATA[m.id]??DEFAULTS[m.id];document.getElementById('editModal').classList.add('on');}
 function closeEdit(){document.getElementById('editModal').classList.remove('on');}
