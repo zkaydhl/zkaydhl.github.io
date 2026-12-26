@@ -9,13 +9,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zkaydhl.github.io/">
 <meta name="theme-color" content="#e9d8f5">
-<meta name="version" content="0.0.2">
+<meta name="color-scheme" content="light dark">
+<meta name="version" content="0.0.3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6 5c2 0 3.2 1.3 4 2.5C10.8 6.3 12 5 14 5c3.5 0 5.5 4 3.5 7.5C19 16.5 12 21 12 21z' fill='%23ff9ecf'/%3E%3C/svg%3E">
+<link rel="preload" href="font/lxgw.woff2" as="font" type="font/woff2" crossorigin>
 <title>清禾后花园</title>
 <style>
-@font-face{font-family:'LXGW';src:url('font/lxgw.woff2') format('woff2'),url('font/lxgw.ttf') format('truetype');font-display:swap;}
+@font-face{font-family:'LXGW';src:url('font/lxgw.woff2') format('woff2'),url('font/lxgw.ttf') format('truetype');font-display:optional;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html{min-height:100%;overflow-x:hidden;}
+html{min-height:100%;overflow-x:hidden;background:#f3e7fb;}
 body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(-45deg,#f3e7fb,#fde7f3,#e9e0fb,#fce4f0,#f0e6fc);background-size:400% 400%;animation:bgFlow 22s ease infinite;color:#5a4a6a;min-height:100vh;position:relative;overflow-x:clip;}
 @keyframes bgFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 #stars,#blobs{position:fixed;inset:0;pointer-events:none;z-index:0;}
@@ -55,6 +57,8 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .card.textcard textarea::placeholder{text-align:center;}
 .card.group{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,235,249,.36));}
 .card.group .txt{flex:0 1 auto;}
+.card.sk-card{pointer-events:none;cursor:default;min-height:78px;border-color:rgba(255,255,255,.45);background:linear-gradient(100deg,rgba(255,255,255,.24),rgba(255,255,255,.58),rgba(255,255,255,.24));background-size:220% 100%;animation:skCard 1.4s linear infinite;box-shadow:0 10px 26px -18px rgba(180,120,220,.35);}
+@keyframes skCard{to{background-position:-220% 0}}
 /* ====== 留言板 v2 ====== */
 .capsule{margin-top:26px;border-radius:28px;padding:22px 20px;background:rgba(255,255,255,.28);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);border:1px solid rgba(255,255,255,.56);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 18px 44px -24px rgba(170,115,215,.55);}
 .gb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
@@ -191,7 +195,7 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .lovewords::before{content:'';position:absolute;top:-50%;left:-30%;width:70%;height:200%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.4),transparent);transform:rotate(10deg);animation:megaShine 7s ease-in-out infinite;pointer-events:none;}
 .lw-heart{width:30px;height:30px;margin:0 auto 12px;display:block;filter:drop-shadow(0 0 10px rgba(255,158,207,.7));animation:lwBeat 1.5s ease-in-out infinite;}
 @keyframes lwBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
-.lw-stage{min-height:56px;display:flex;align-items:center;justify-content:center;perspective:600px;}
+.lw-stage{min-height:82px;display:flex;align-items:center;justify-content:center;perspective:600px;}
 .lw-line{font-family:'LXGW','PingFang SC','Microsoft YaHei',serif;font-size:clamp(18px,4.6vw,25px);font-weight:700;letter-spacing:1.5px;line-height:1.5;color:#222;min-height:1.5em;}
 .lw-in{animation:lwIn .9s cubic-bezier(.22,.9,.28,1.2) both;}
 .lw-out{animation:lwOut .55s cubic-bezier(.5,0,.75,0) forwards;}
@@ -255,7 +259,8 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .footbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;}
 #bgmBtn.on{background:linear-gradient(100deg,#ff9ecf,#c58bff);}
 @media(prefers-color-scheme:dark){
-body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);color:#cfc0e0;}
+ html{background:#241a33;}
+ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);color:#cfc0e0;}
 .mega,.capsule,.lovewords{background:rgba(40,28,60,.5);border-color:rgba(255,255,255,.14);}
 .card,.msg,.reply,.replybox{background:rgba(48,34,70,.55);border-color:rgba(255,255,255,.16);}
 .card .txt .h{color:#d8c4f0;}
@@ -323,6 +328,7 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
 .confirm-box .confirm-orb{background:linear-gradient(135deg,rgba(255,158,207,.18),rgba(226,107,152,.14));border-color:rgba(255,255,255,.14);}
 .confirm-box p{color:#b09ac8;}
 .card.group{background:rgba(48,34,70,.62);}
+.card.sk-card{border-color:rgba(255,255,255,.1);background:linear-gradient(100deg,rgba(255,255,255,.04),rgba(255,255,255,.11),rgba(255,255,255,.04));background-size:220% 100%;box-shadow:none;}
 .footer .ver{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#b49dd0;}
 .group-ico{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);}
 .box.group-sheet .group-head h3{color:#e0cdf5;}
@@ -337,8 +343,8 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
 }
 @media(max-width:560px){
-  .card{padding:13px 10px;gap:8px;min-height:76px;border-radius:20px;}
-  .card .ico{width:30px;height:30px;}
+  .card{padding:13px 9px;gap:7px;min-height:76px;border-radius:20px;}
+  .card .ico{width:29px;height:29px;}
   .card .txt .h{font-size:14.5px;}
   .card .txt .s{font-size:11.5px;max-width:48vw;}
   .card>.count{min-width:21px;padding:2px 6px;font-size:10px;}
@@ -382,7 +388,13 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
   <div class="anni" id="anni"></div>
 
   <div class="mega" id="mega">
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid" aria-busy="true">
+      <div class="card full sk-card" aria-hidden="true"></div>
+      <div class="card full sk-card" aria-hidden="true"></div>
+      <div class="card sk-card" aria-hidden="true"></div>
+      <div class="card sk-card" aria-hidden="true"></div>
+      <div class="card full sk-card" aria-hidden="true"></div>
+    </div>
 
     <div class="capsule" id="guestbook">
       <div class="gb-head">
@@ -443,7 +455,7 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
     </div>
   </div>
 
-  <footer class="footer">© 2018 - <span id="fyear"></span> 版权所有 · <b>清禾</b><span class="ver" id="appVersion">v0.0.2</span>
+  <footer class="footer">© 2018 - <span id="fyear"></span> 版权所有 · <b>清禾</b><span class="ver" id="appVersion">v0.0.3</span>
     <div class="footbtns">
       <button class="btn sm g" onclick="sharePage()">📤 分享本页</button>
       <button class="btn sm g" onclick="openQR()">🔳 二维码</button>
@@ -493,7 +505,7 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
 
 <script>
 /* ====== 配置 ====== */
-const APP_VERSION="0.0.2";
+const APP_VERSION="0.0.3";
 const WORKER_URL=window.__WORKER_URL__||"https://rapid-mud-b3f5.zkaydhl.workers.dev";
 document.getElementById('fyear')&&(document.getElementById('fyear').textContent=new Date().getFullYear());
 document.getElementById('appVersion')&&(document.getElementById('appVersion').textContent='v'+APP_VERSION);
@@ -691,7 +703,7 @@ function openQQ(v){
 
 /* ====== 渲染 ====== */
 function render(){
-  const g=document.getElementById('grid');g.innerHTML='';
+  const g=document.getElementById('grid');g.innerHTML='';g.setAttribute('aria-busy','false');
   CONTACT_ORDER.forEach(key=>{
     if(key.startsWith('GROUP:')){
       const grp=findGroup(key.slice(6));if(!grp)return;
@@ -704,7 +716,7 @@ function render(){
     }
     const m=cardMeta.find(x=>x.id===key);if(!m)return;
     const val=DATA[m.id]??DEFAULTS[m.id];
-    const div=document.createElement('div');div.className='card'+(m.full?' full':'')+((m.id==='c15'||m.id==='c16')?' email':'');
+    const div=document.createElement('div');div.className='card'+(m.full?' full':'')+((m.id==='c15'||m.id==='c16')?' email':'');div.dataset.id=m.id;
     div.innerHTML=`${ICONS[m.ico]}<div class="txt"><div class="h">${esc(m.h)}</div>${m.hide?'':`<div class="s">${esc(val)}</div>`}</div>`;
     bindCard(div,m,()=>m.act(DATA[m.id]??DEFAULTS[m.id]));
     g.appendChild(div);
@@ -730,6 +742,16 @@ function render(){
       else{TEXTCARD=prev;ta.value=prev;toast('保存失败，已恢复原内容');}
     });
   }
+}
+function updateConfigUI(){
+  try{
+    document.querySelectorAll('#grid .card[data-id]').forEach(card=>{
+      const meta=cardMeta.find(m=>m.id===card.dataset.id);if(!meta||meta.hide)return;
+      const s=card.querySelector('.s');if(s)s.textContent=String(DATA[meta.id]??DEFAULTS[meta.id]??'');
+    });
+    const ta=document.getElementById('tcArea');
+    if(ta&&document.activeElement!==ta)ta.value=TEXTCARD;
+  }catch(e){console.warn('更新配置界面失败',e);}
 }
 function findGroup(key){return GROUPS.find(g=>g.key===key)||null;}
 function openGroup(key){
@@ -1443,8 +1465,8 @@ async function boot(){
   restoreDraft();renderImagePreviews();syncComposer();
   if(ADMIN)document.getElementById('adminbar').classList.add('on');
   startLove();
-  loadConfigCache();
-  try{render();}catch(e){console.warn('卡片渲染失败',e);}
+  const hasCache=loadConfigCache();
+  if(hasCache){try{render();}catch(e){console.warn('卡片渲染失败',e);}}
   loadMsgs();
   try{
     const [d,t]=await Promise.all([apiGet('/data'),apiGet('/sj')]);
@@ -1459,8 +1481,12 @@ async function boot(){
       if(t.text!==TEXTCARD){TEXTCARD=t.text;changed=true;}
     }
     if(fetched)saveConfigCache();
-    if(changed){try{render();}catch(e){console.warn('卡片渲染失败',e);}}
-  }catch(e){console.warn('boot 读取配置失败',e);}
+    if(hasCache){if(changed)updateConfigUI();}
+    else{try{render();}catch(e){console.warn('卡片渲染失败',e);}}
+  }catch(e){
+    console.warn('boot 读取配置失败',e);
+    if(!hasCache){try{render();}catch(err){console.warn('卡片渲染失败',err);}}
+  }
 }
 boot();
 </script>
