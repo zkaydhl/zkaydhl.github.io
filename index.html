@@ -47,7 +47,7 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .card .ico{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(150,100,200,.3));}
 .card .txt{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
 .card .txt .h{font-size:16px;font-weight:700;color:#6a4f80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.card>.count{flex-shrink:0;align-self:center;margin-left:2px;min-width:26px;padding:3px 8px;border-radius:999px;font-size:11px;line-height:1.4;text-align:center;font-weight:700;color:#fff;background:linear-gradient(100deg,#c58bff,#ff9ecf);box-shadow:0 4px 10px -5px rgba(197,139,255,.8);}
+.card>.count{flex-shrink:0;align-self:center;min-width:26px;padding:3px 8px;border-radius:999px;font-size:11px;line-height:1.4;text-align:center;font-weight:700;color:#fff;background:linear-gradient(100deg,#c58bff,#ff9ecf);box-shadow:0 4px 10px -5px rgba(197,139,255,.8);}
 .card .txt .s{font-size:12.5px;color:#a084b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;}
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rip .7s ease-out;pointer-events:none;}
 @keyframes rip{to{transform:scale(4);opacity:0}}
@@ -55,6 +55,7 @@ body{font-family:'LXGW','PingFang SC','Microsoft YaHei',sans-serif;background:li
 .card.textcard textarea{flex:1;background:transparent;border:none;outline:none;resize:none;font-family:inherit;color:#4a3a5a;font-size:18px;line-height:1.7;text-align:center;}
 .card.textcard textarea::placeholder{text-align:center;}
 .card.group{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,235,249,.36));}
+.card.group .txt{flex:0 1 auto;}
 /* ====== 留言板 v2 ====== */
 .capsule{margin-top:26px;border-radius:28px;padding:22px 20px;background:rgba(255,255,255,.28);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);border:1px solid rgba(255,255,255,.56);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 18px 44px -24px rgba(170,115,215,.55);}
 .gb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
