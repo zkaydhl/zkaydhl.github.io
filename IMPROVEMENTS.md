@@ -107,7 +107,7 @@ No 'Access-Control-Allow-Origin' header is present on the requested resource.
 | 管理员改卡片/文本失败后，界面保留未保存内容 | 保存失败自动回滚界面值；文本卡片未变化时不再空发保存请求 |
 | 外链 `window.open` 未带 `noopener` | 统一加 `noopener,noreferrer` |
 | 星空画布在高分屏发糊 | canvas 按 `devicePixelRatio`（上限 2）缩放 |
-| 管理员 POST 429 也提示“密码错误” | 区分 429、网络失败、密码错误 |
+| 管理员登录 HTTP 200 的 `{ok:false}` 被误判成连接失败 | `apiPost` 始终保留 HTTP status；错误密码提示“密码错误，请重试”，断网/429/5xx 分别提示；登录按钮增加“验证中…”禁用态 |
 
 ### 3. 交互与草稿
 
@@ -261,4 +261,4 @@ CREATE TABLE media (
   - 管理员可见全部删除按钮；
   - 移动端/桌面端浅色与深色截图（无横向溢出）。
 
-> 线上 Worker 仍处于额度耗尽状态（预计北京时间 08:00 重置），重置后的真实接口联动需部署后再验证一次。本次没有提交或推送任何改动。
+> 2026-12-26 08:01（北京时间）复测：Worker 已恢复，`GET /msgs`、`/data`、`/sj` 均返回 200 且带 `Access-Control-Allow-Origin: *`；`OPTIONS /admin/login` 返回 204；错误密码返回 HTTP 200 `{ "ok": false }`，新版页面提示“密码错误，请重试”。改动已推送到 `main` 分支。

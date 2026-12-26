@@ -411,7 +411,7 @@ body{background:linear-gradient(-45deg,#241a33,#2d1f38,#221a33,#331f36,#261d38);
 <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-label="管理员登录"><div class="box">
   <h3>管理员登录</h3>
   <input id="admPass" type="password" placeholder="管理密码">
-  <div class="row"><button class="btn g" onclick="closeAdmin()">取消</button><button class="btn" onclick="loginAdmin()">解锁</button></div>
+  <div class="row"><button class="btn g" onclick="closeAdmin()">取消</button><button class="btn" id="admLoginBtn" onclick="loginAdmin()">解锁</button></div>
   <p class="tiny">仅你本人使用。密码在 Worker 端校验，不会出现在网页源码里。</p>
 </div></div>
 
@@ -483,7 +483,7 @@ async function apiGet(path){
 async function apiPost(path,body){
   try{
     const r=await workerRequest(path,{method:'POST',headers:authHeaders(),body:JSON.stringify(body)},10000);
-    if(r.data&&typeof r.data==='object')return r.ok?r.data:Object.assign({ok:false,status:r.status},r.data);
+    if(r.data&&typeof r.data==='object')return Object.assign({},r.data,{ok:r.ok?!!r.data.ok:false,status:r.status});
     return {ok:false,status:r.status};
   }catch(e){return {ok:false,status:0};}
 }
@@ -1214,14 +1214,20 @@ function closeAdmin(){document.getElementById('adminModal').classList.remove('on
 async function loginAdmin(){
   const p=document.getElementById('admPass').value;
   if(!p){toast('请输入密码');return;}
-  const j=await apiPost('/admin/login',{pass:p});
-  if(!j||!j.ok){
-    if(j&&j.status===429)toast('今日 Worker 额度已用完，请稍后再试');
+  const btn=document.getElementById('admLoginBtn');
+  if(btn&&btn.disabled)return;
+  if(btn){btn.disabled=true;btn.textContent='验证中…';}
+  try{
+    const j=await apiPost('/admin/login',{pass:p});
+    if(j&&j.ok&&j.token){store.set('qh_session',j.token);location.reload();return;}
+    if(j&&j.ok&&!j.token)toast('Worker 返回异常：缺少登录凭证');
     else if(!j||!j.status)toast('连接失败，请稍后重试');
-    else toast('密码错误');
-    return;
+    else if(j.status===429)toast('今日 Worker 额度已用完，请稍后再试');
+    else if(j.status>=500)toast('Worker 服务异常，请稍后再试');
+    else toast('密码错误，请重试');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='解锁';}
   }
-  store.set('qh_session',j.token);location.reload();
 }
 function logoutAdmin(){store.del('qh_session');location.reload();}
 
